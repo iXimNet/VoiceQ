@@ -1,0 +1,6 @@
+numpy
+soundfile
+sounddevice
+PyQt5
+matplotlib
+scipy
