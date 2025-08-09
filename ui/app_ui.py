@@ -52,8 +52,8 @@ class MplCanvas(FigureCanvas):
     def update_theme(self):
         self.axes.xaxis.label.set_color('#D8DEE9')
         self.axes.yaxis.label.set_color('#D8DEE9')
-        self.axes.tick_params(axis='x', colors='#D8DEE9')
-        self.axes.tick_params(axis='y', colors='#D8DEE9')
+        self.axes.tick_params(axis='x', colors='#D8DEE9', labelsize=10)
+        self.axes.tick_params(axis='y', colors='#D8DEE9', labelsize=10)
         for spine in self.axes.spines.values():
             spine.set_edgecolor('#D8DEE9')
         self.axes.title.set_color('#D8DEE9')
@@ -157,6 +157,16 @@ class VoiceQApp(QWidget):
         if self.status_label:
             test_type_name = test_types[idx][0]
             self.status_label.setText(f"当前测试类型：{test_type_name}")
+
+            # Handle LFE test case
+            is_lfe_test = (test_type_name == "低频测试")
+            lfe_idx = channels.index("LFE")
+            for i, btn in enumerate(self.buttons):
+                if is_lfe_test:
+                    btn.setEnabled(i == lfe_idx)
+                else:
+                    btn.setEnabled(True)
+
             self.update_chart(test_type_name)
             self.update_report()
 
@@ -217,9 +227,9 @@ class VoiceQApp(QWidget):
 
         plot_color = {'常规测试': '#B48EAD', '粉红噪声': '#EBCB8B', '频率扫描': '#88C0D0', '低频测试': '#A3BE8C'}.get(test_type_name)
         self.canvas.axes.plot(xf, spectrum, color=plot_color)
-        self.canvas.axes.set_title(f"{ch} - {test_type_name} 频谱分析")
-        self.canvas.axes.set_xlabel("频率 (Hz)")
-        self.canvas.axes.set_ylabel("幅值")
+        self.canvas.axes.set_title(f"{ch} - {test_type_name} 频谱分析", fontsize=14)
+        self.canvas.axes.set_xlabel("频率 (Hz)", fontsize=12)
+        self.canvas.axes.set_ylabel("幅值", fontsize=12)
         self.canvas.update_theme()
 
         thd = calc_thd(audio)
@@ -236,17 +246,17 @@ class VoiceQApp(QWidget):
             for ch, (xf, spectrum) in self.spectrums.get(test_type_name, {}).items():
                 self.chart_canvas.axes.plot(xf, spectrum, label=ch)
             if self.spectrums.get(test_type_name):
-                legend = self.chart_canvas.axes.legend()
+                legend = self.chart_canvas.axes.legend(fontsize=10)
                 for text in legend.get_texts():
                     text.set_color("#D8DEE9")
-            self.chart_canvas.axes.set_title("各声道频响曲线对比")
+            self.chart_canvas.axes.set_title("各声道频响曲线对比", fontsize=14)
         else:
             thd_vals = [vals.get(ch, 0) if isinstance(vals.get(ch), float) else 0 for ch in channels]
             self.chart_canvas.axes.bar(range(len(channels)), thd_vals, tick_label=channel_abbreviations)
-            self.chart_canvas.axes.set_title("各声道THD检测柱状图")
+            self.chart_canvas.axes.set_title("各声道THD检测柱状图", fontsize=14)
         
-        self.chart_canvas.axes.set_xlabel("声道")
-        self.chart_canvas.axes.set_ylabel("幅值 / THD")
+        self.chart_canvas.axes.set_xlabel("声道", fontsize=12)
+        self.chart_canvas.axes.set_ylabel("幅值 / THD", fontsize=12)
         self.chart_canvas.update_theme()
 
     def update_report(self):

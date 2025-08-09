@@ -24,6 +24,12 @@ QPushButton:pressed {
     background-color: #81A1C1; /* Lighter blue */
 }
 
+QPushButton:disabled {
+    background-color: #3B4252; /* Darker gray */
+    color: #4C566A; /* Muted text color */
+    border-color: #3B4252;
+}
+
 QPushButton:checked {
     background-color: #A3BE8C; /* Green */
     color: #2E3440;
